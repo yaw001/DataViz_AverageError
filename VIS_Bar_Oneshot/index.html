@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/helper.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/transition.js" defer></script>
+</head>
+
+<body>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consent to Participate in Research</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <div id="consent-page" class="container">
+      <h1>Consent to Participate in Research</h1>
+      <p>
+        Timothy Brady, Ph.D., is conducting a research study to find out
+        more about attention, memory and vision. You have been asked to
+        participate because you are a healthy young adult. There will be
+        approximately 1500 participants in this study this year. The
+        expected duration of the study is 10 years, though your
+        participation will last only between 3 minutes and 90 minutes, with
+        the exact expected timing listed in the task description.
+        PROCEDURES. If you agree to participate in this study by accepting
+        this agreement and continuing in the task, the following will happen
+        to you: 1. You will be shown displays of letters, words, or
+        pictures, right here in your web browser. 2. You will try to
+        perceive and remember these stimuli, and respond by pressing keys or
+        moving and clicking the mouse in a manner that we will describe to
+        you. RISKS. You will be required only to continue to interact with
+        your web browser and make responses for a short duration. Thus, no
+        potential risks or discomforts are anticipated except for the
+        possibility that some tasks may be slightly boring. However, there
+        may be risks that are currently unforeseeable. PAYMENT/REMUNERATION.
+        In consideration of your time, you will receive payment at the rate
+        described through the recruitment system, in either course credit or
+        monetary renumeration. Compensation will range from $0.60 (for a 3
+        min task) up to as much as $20 (for a task that takes 90 min), with
+        rates between $8/hr and $12/hr. The exact payment rate for this task
+        is provided in the task description. RIGHTS. You may call the UCSD
+        Human Research Protection Program at 858-246-HRPP to ask about your
+        rights as a research subject or to report research-related problems.
+        BENEFITS. There will be no direct benefit to you from these
+        procedures. However, the investigator may learn more about basic
+        questions pertaining to attention, memory and vision. This knowledge
+        may have benefits to society in fields ranging from improving
+        education to visual design, but these benefits will be indirect.
+        EXPLANATION. The researcher has explained this study to you and
+        answered your questions. If you have questions about the research or
+        research-related problems, including any adverse events, you may
+        reach Dr. Timothy Brady at timbrady@ucsd.edu or 858-822-4530.
+        VOLUNTARY NATURE OF PARTICIPATION. Participation in research is
+        entirely voluntary. You may refuse to participate or withdraw at any
+        time without penalty. The alternative to participation is to choose
+        not to participate. CONFIDENTIALITY. Research records will be kept
+        confidential to the extent allowed by law. As with all research,
+        there is also the possibility of loss of confidentiality.
+        Information from participants such as yourself will be identified by
+        a subject number, which is not associated with your identity, by the
+        researchers, to minimize the potential loss of confidentiality. By
+        clicking "Next", you are indicating that you are at least 18 years
+        old, have read this consent form and agree to participate in this
+        research study. Please print a copy of this page for your records.
+      </p>
+      <button id="consent-button" class="button consent-button">
+        Consent
+      </button>
+    </div>
+
+    <!-- Existing Introduction and other page sections here -->
+  </body>
+
+  </html>
+
+  <div id="intro-page">
+    <p>
+      <span style="font-weight: bold; color: blue"> Please DO NOT refresh your browser throughout the study.</span>
+      <br />
+      <span style="font-weight: bold">Background</span>: Participants
+      completed one of two different physical fitness programs, Program A or
+      Program B. Their physical fitness was then tested.
+      <br />
+      <span style="font-weight: bold">Task</span>: You will read a graph of
+      the results and indicate basic descriptive statistics, such as average
+      values.
+    </p>
+    <button id="next-button" class="button">Next</button>
+  </div>
+  <div id="trial-intro" style="display: none"></div>
+  <div id="experiment">
+    <div id="prompt_Bars" class="prompt" style="display: none">
+      <span style="color: blue">
+        The graph below shows the results of the physical fitness test. Each
+        bar’s tip (top edge) shows the
+        <span class="underline">average physical fitness test score</span>
+        (y-axis) of one of the two physical
+        <span class="underline"> fitness programs</span> (x-axis). </span>Higher scores are better. For each of the two
+      programs, click on the
+      red line segment and drag it onto the graph to your best judgment of the
+      average of the physical fitness test scores of the participants.
+    </div>
+
+    <div id="prompt_LinesAndDots" class="prompt" style="display: none">
+      <span style="color: blue">
+        The graph below shows the results of the physical fitness test. Each
+        square dot shows the
+        <span class="underline">average physical fitness test score</span>
+        (y-axis) of one of the two physical
+        <span class="underline"> fitness programs</span> (x-axis).
+      </span>
+      Higher scores are better. For each of the two programs, click on the red
+      line segment and drag it onto the graph to your best judgment of the
+      average of the participants' physical fitness test scores.
+    </div>
+
+    <div id="prompt_Cloud" class="prompt" style="display: none">
+      <span style="color: blue">
+        The graph below shows the results of the physical fitness test. Each
+        dot shows an
+        <span class="underline">individual person's physical fitness test score</span>
+        (y-axis) for one of the two physical
+        <span class="underline"> fitness programs</span> (x-axis). </span> For each of the two programs, click on the
+      red line segment and drag it onto the graph to your best judgment of the
+      average of the physical fitness test scores of the participants in that program.
+    </div>
+
+    <div id="image-container">
+      <img alt="Experiment Visual" loading="eager" decoding="async" id="image" />
+    </div>
+
+    <div id="draggable1" class="draggable-container" style="top: calc(50% - 110px)">
+      <div class="draggable-bar"></div>
+      <div class="annotation">Average (Program A)</div>
+    </div>
+    <div id="draggable2" class="draggable-container" style="top: calc(50% - 10px)">
+      <div class="draggable-bar"></div>
+      <div class="annotation">Average (Program B)</div>
+    </div>
+
+    <div id="submit-warning" style="display: none; color: red; font-size: 1.5vmin">
+      Make sure you drag all the average lines onto the graphs to the
+      corresponding programs.
+    </div>
+    <!-- <div id="note" style="display: none; color: green; font-size: 1.5vmin">
+        Only estimate the averages for the rest of the trials of this block
+      </div> -->
+    <button class="button" id="submit">Submit</button>
+  </div>
+
+  <div class="reflection-survey-container" id="reflection-survey-container" style="display: none; margin-top: 20px">
+    <!-- Question -->
+    <div class="reflection-question" id="reflection-question" style="margin-bottom: 10px">
+      Explain how you decided where to place the averages on the graph (at least 7 words).
+    </div>
+
+    <!-- Answer Textbox -->
+    <textarea class="reflection-answer" id="reflection-answer" rows="4" style="
+          width: calc(100% - 40px);
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        " placeholder="Your response here..."></textarea>
+    
+    <!-- Word count display for trial reflection -->
+    <div id="reflection-word-count" style="text-align: right; margin-top: 5px; font-size: 0.9em; color: #666;">
+      Word count: <span id="reflection-word-count-number">0</span>
+    </div>
+  </div>
+
+  <div class="container" id="survey-page" style="display: none">
+    <h1>Survey Questions</h1>
+    <form id="survey-form">
+      <!-- Hidden field for Prolific ID -->
+      <input type="hidden" id="prolific_id" name="prolific_id" value="" />
+
+      <!-- Reflection Experience Question (Moved to first position) -->
+      <div class="form-group">
+        <label for="reflection_experience" class="bold-question">
+          Briefly (10 words or less) describe the task you did on the previous page.
+        </label>
+        <textarea id="reflection_experience" name="reflection_experience" rows="4" placeholder="Your response here..."
+          style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+            " required></textarea>
+        <!-- Word count display for survey reflection -->
+        <div id="experience-word-count" style="text-align: right; margin-top: 5px; font-size: 0.9em; color: #666;">
+          Word count: <span id="experience-word-count-number">0</span>
+        </div>
+      </div>
+
+      <!-- Age Question -->
+      <div class="form-group">
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required />
+      </div>
+
+      <!-- Gender Question -->
+      <div class="form-group">
+        <fieldset>
+          <legend>Gender:</legend>
+          <div>
+            <input type="radio" id="gender_male" name="gender" value="male" required />
+            <label for="gender_male">Male</label>
+          </div>
+          <div>
+            <input type="radio" id="gender_female" name="gender" value="female" />
+            <label for="gender_female">Female</label>
+          </div>
+          <div>
+            <input type="radio" id="gender_nonbinary" name="gender" value="nonbinary" />
+            <label for="gender_nonbinary">Non-binary</label>
+          </div>
+          <div>
+            <input type="radio" id="gender_prefer_not_to_say" name="gender" value="prefer_not_to_say" />
+            <label for="gender_prefer_not_to_say">Prefer not to say</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Education Question -->
+      <div class="form-group">
+        <fieldset>
+          <legend>
+            What is the highest level of education you have completed?
+          </legend>
+
+          <div>
+            <input type="radio" id="education_primary" name="education" value="primary" required />
+            <label for="education_primary">Primary school (less than 7 years)</label>
+          </div>
+
+          <div>
+            <input type="radio" id="education_middle" name="education" value="middle" />
+            <label for="education_middle">Middle or junior high school (7-10 years)</label>
+          </div>
+
+          <div>
+            <input type="radio" id="education_secondary" name="education" value="secondary" />
+            <label for="education_secondary">Secondary school (high school diploma or GED)</label>
+          </div>
+
+          <div>
+            <input type="radio" id="education_some_college" name="education" value="some_college" />
+            <label for="education_some_college">Some college/university</label>
+          </div>
+
+          <div>
+            <input type="radio" id="education_associate" name="education" value="associate" />
+            <label for="education_associate">
+              Technical training or associate's degree (specify area or topic)
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="associate_specify" name="associate_specify" class="optional-input"
+                placeholder="Specify area or topic" />
+            </div>
+          </div>
+
+          <div>
+            <input type="radio" id="education_bachelor" name="education" value="bachelor" />
+            <label for="education_bachelor">
+              Bachelor's degree (specify major(s))
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="bachelor_specify" name="bachelor_specify" class="optional-input"
+                placeholder="Specify major(s)" />
+            </div>
+          </div>
+
+          <div>
+            <input type="radio" id="education_graduate" name="education" value="graduate" />
+            <label for="education_graduate">
+              Graduate degree (specify type of degree and field or
+              specialization)
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="graduate_specify" name="graduate_specify" class="optional-input"
+                placeholder="Specify degree and specialization" />
+            </div>
+          </div>
+
+          <div>
+            <input type="radio" id="education_other" name="education" value="other" />
+            <label for="education_other"> Other (please specify) </label>
+            <div class="input-wrapper">
+              <input type="text" id="other_specify" name="other_specify" class="optional-input"
+                placeholder="Please specify" />
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-group">
+        <fieldset>
+          <legend>
+            What is your level of training or expertise in statistics?
+          </legend>
+
+          <div>
+            <input type="radio" id="stats_background_none" name="stats_background" value="none" required />
+            <label for="stats_background_none">None</label>
+          </div>
+
+          <div>
+            <input type="radio" id="stats_background_limited" name="stats_background" value="limited" />
+            <label for="stats_background_limited">About one course worth</label>
+          </div>
+
+          <div>
+            <input type="radio" id="stats_background_some" name="stats_background" value="some" />
+            <label for="stats_background_some">About two courses worth</label>
+          </div>
+
+          <div>
+            <input type="radio" id="stats_background_extensive" name="stats_background" value="extensive" />
+            <label for="stats_background_extensive">Multiple courses worth</label>
+          </div>
+
+          <div>
+            <input type="radio" id="stats_background_advanced" name="stats_background" value="advanced" />
+            <label for="stats_background_advanced">Advanced (e.g., degree in a field requiring statistics)</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Confidence Interval Question -->
+      <!-- <div class="form-group">
+          <fieldset>
+            <legend>
+              What is the correct interpretation of a 95% confidence interval
+              for the mean of a population?
+            </legend>
+            <div>
+              <input
+                type="radio"
+                id="confidence_incorrect_1"
+                name="confidence-interval"
+                value="incorrect_1"
+                required
+              />
+              <label for="confidence_incorrect_1"
+                >It means that 95% of the data falls within this range.</label
+              >
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="confidence_incorrect_2"
+                name="confidence-interval"
+                value="incorrect_2"
+              />
+              <label for="confidence_incorrect_2"
+                >It means that there is a 95% probability that the population
+                mean is within this range.</label
+              >
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="confidence_correct"
+                name="confidence-interval"
+                value="correct"
+              />
+              <label for="confidence_correct"
+                >It means that if we take many samples and compute confidence
+                intervals, approximately 95% of them will contain the population
+                mean.</label
+              >
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="confidence_incorrect_3"
+                name="confidence-interval"
+                value="incorrect_3"
+              />
+              <label for="confidence_incorrect_3"
+                >It means that 95% of the time, the sample mean will be equal to
+                the population mean.</label
+              >
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="confidence_never_heard"
+                name="confidence-interval"
+                value="never_heard"
+              />
+              <label for="confidence_never_heard"
+                >I have never heard of a confidence interval.</label
+              >
+            </div>
+          </fieldset>
+        </div> -->
+
+      <!-- Mean Calculation Question -->
+      <div class="form-group">
+        <label for="mean_question" class="bold-question">
+          What is the average value for the following set of numbers (1, 2, 2,
+          4, 6)? We value your authentic calculation based on your own
+          understanding. Please calculate this without using external
+          resources.
+        </label>
+        <input type="number" id="mean_question" name="mean_question" required />
+      </div>
+
+      <!-- Mean calculation question commented out
+      <div class="form-group">
+        <label for="mean_calculation" class="bold-question">
+          Please describe how you calculated the average of the numbers (1, 2,
+          2, 4, 6).
+        </label>
+        <textarea id="mean_calculation" name="mean_calculation" rows="4" placeholder="Your response here..." style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+            " required></textarea>
+      </div>
+      -->
+
+      <div class="form-group">
+        <label for="technical_challenges" class="bold-question">
+          Briefly describe any technical challenges you had with this research
+          study or share anything you may have noticed or wondered.
+        </label>
+        <textarea id="technical_challenges" name="technical_challenges" rows="4" placeholder="Your response here..."
+          style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+            "></textarea>
+      </div>
+
+      <!-- Submit Survey Button -->
+      <p class="prolific-note" style="text-align: center; margin: 15px 0; font-style: italic">
+        After submitting, you will be automatically redirected to Prolific to
+        confirm your completion. Note that the graph on the previous page does
+        not represent actual data but was created for illustrative purposes.
+      </p>
+      <button type="button" id="submit-survey" class="button">
+        Submit Survey
+      </button>
+    </form>
+  </div>
+
+  <div id="complete-page" style="display: none"></div>
+
+  <!-- <button id="test-survey-button" class="button" style="margin-top: 20px">
+			Test Survey
+		</button> -->
+  <!-- <script src="js/test.js"></script> -->
+</body>
+
+</html>

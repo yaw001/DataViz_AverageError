@@ -1,0 +1,62 @@
+[
+  {
+    "filename": ["BarPost1_70_158.png"],
+    "type": ["BarPost1"],
+    "mean_1": [70],
+    "mean_2": [158]
+  },
+  {
+    "filename": ["BarPost2_206_138.png"],
+    "type": ["BarPost2"],
+    "mean_1": [206],
+    "mean_2": [138]
+  },
+  {
+    "filename": ["BarPre1_80_168.png"],
+    "type": ["BarPre1"],
+    "mean_1": [80],
+    "mean_2": [168]
+  },
+  {
+    "filename": ["BarPre2_196_128.png"],
+    "type": ["BarPre2"],
+    "mean_1": [196],
+    "mean_2": [128]
+  },
+  {
+    "filename": ["Dot1_99_66.png"],
+    "type": ["Dot1"],
+    "mean_1": [99],
+    "mean_2": [66]
+  },
+  {
+    "filename": ["Dot2_100_220.png"],
+    "type": ["Dot2"],
+    "mean_1": [100],
+    "mean_2": [220]
+  },
+  {
+    "filename": ["LinePost1_126_216.png"],
+    "type": ["LinePost1"],
+    "mean_1": [126],
+    "mean_2": [216]
+  },
+  {
+    "filename": ["LinePost2_178_88.png"],
+    "type": ["LinePost2"],
+    "mean_1": [178],
+    "mean_2": [88]
+  },
+  {
+    "filename": ["LinePre1_116_206.png"],
+    "type": ["LinePre1"],
+    "mean_1": [116],
+    "mean_2": [206]
+  },
+  {
+    "filename": ["LinePre2_188_98.png"],
+    "type": ["LinePre2"],
+    "mean_1": [188],
+    "mean_2": [98]
+  }
+]

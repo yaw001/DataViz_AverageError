@@ -1,0 +1,365 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  height: 100vmin;
+  font-family: Arial, sans-serif;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+body::-webkit-scrollbar {
+  display: none; /* Hides the scrollbar */
+}
+
+#intro-page {
+  background: white;
+  padding: 20px;
+  font-size: 3vmin;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  max-width: 80vmin;
+  text-align: left;
+  margin: auto;
+  line-height: 2;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+#trial-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  position: relative;
+  padding-top: 2em; /* Ensures space at the top */
+  text-align: center;
+}
+
+#introPrompt {
+  width: 100%;
+  text-align: center;
+  margin-top: 0;
+}
+
+#introImageWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: auto; /* Space between prompt and image */
+}
+
+.prompt {
+  margin-top: 3vmin;
+  margin-bottom: 3vmin;
+  /* height: 10%; */
+  max-height: 10vmin;
+  max-width: 60vmax;
+  font-size: 2vmin;
+  /* margin-left: auto;
+  margin-right: auto; */
+  line-height: 1.5;
+}
+
+#image-container {
+  justify-content: center;
+  position: relative;
+  margin: auto;
+  /* margin-bottom: 20px; */
+  width: 75vmin;
+  height: 75vmin;
+}
+
+#image {
+  width: 100%;
+  height: 100%;
+  /* width: auto; */
+  /* height: 40%; */
+  background-color: #f0f0f0;
+  /* border: 1px solid #ccc; */
+  pointer-events: none;
+}
+
+#Progress {
+  display: flex;
+  /* width: 1/5%; */
+  position: absolute;
+  left: 5vmin;
+  top: 3vmin;
+  align-items: center;
+  border: 1px solid black;
+  padding: 5px;
+}
+
+#trial_number_text {
+  font-size: 1.5vmin;
+}
+
+#trial_number {
+  margin-left: 10px;
+  font-size: 2vmin;
+}
+
+.draggable-container {
+  display: flex;
+  /* z-index: 1000; */
+  align-items: center;
+  cursor: move;
+  position: absolute;
+  left: 20vmin;
+  /* 300px from the center */
+  margin-bottom: 10px;
+}
+
+.draggable-bar {
+  width: 180px;
+  height: 5px;
+  background-color: red;
+  opacity: 0.5;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.annotation {
+  font-size: 14px;
+}
+
+.underline {
+  font-weight: bold;
+
+  /* color: red; */
+  border-bottom: 2px solid currentColor;
+}
+
+/* General container styling */
+.container {
+  position: relative;
+  max-width: 90vmin;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Positioning for the consent button container */
+.consent-button-container {
+  position: absolute;
+  display: flex;
+  justify-content: center; /* Center the button horizontally */
+  margin-top: 20px; /* Space between paragraph and button */
+}
+
+/* General button styling */
+.button {
+  position: absolute;
+  right: 25vmin;
+  top: 50vh;
+  background-color: white;
+  color: black;
+  border: 3px solid #008cba;
+  padding: 12px 24px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 2.5vmin;
+  margin: 8px 2px;
+  margin-top: 0px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+}
+
+/* Hover effect for all buttons */
+.button:hover {
+  background-color: #008cba;
+  color: white;
+}
+
+.reflection-survey-container {
+  position: absolute; /* Matches the button's position context */
+  top: calc(40vmin + 2.5vmin + 24px + 6px); /* 20px below the button */
+  right: 10vmin;
+  max-width: 20vw;
+  max-height: 50vmin; /* Optional: Limit the maximum width */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.reflection-question {
+  font-family: Arial, sans-serif; /* Specify your desired font */
+  font-size: 1rem; /* Specify the font size */
+}
+
+.reflection-answer {
+  font-family: Arial, sans-serif; /* Match the font family */
+  font-size: 1rem; /* Match the font size */
+}
+
+/* Specific styling for the consent button */
+.consent-button {
+  position: static; /* Removes absolute positioning */
+  margin: 20px auto 0; /* Centers button horizontally and adds spacing */
+  display: block; /* Ensures the button takes up full width available within its container */
+  text-align: center; /* Centers text within the button */
+}
+
+/* Make the submit-survey button fixed in the center while scrolling */
+#submit-survey {
+  position: fixed;
+  right: 25vmin;
+  top: 50vh;
+  background-color: white;
+  color: black;
+  border: 3px solid #008cba;
+  padding: 12px 24px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 3vmin;
+  margin: 8px 2px;
+  margin-top: 0px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Style the label with the class bold-question */
+.bold-question {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+}
+
+input[type="number"],
+select,
+textarea {
+  padding: 8px;
+  font-size: 16px;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+input[type="text"],
+select,
+textarea {
+	padding: 8px;
+	font-size: 16px;
+	width: 100%;
+	max-width: 300px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+#survey-page {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  max-width: 40vmax;
+  margin: 20px auto;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Specific styling for education and statistics background labels */
+#education fieldset label,
+#stats_background fieldset label {
+  font-weight: normal;
+}
+
+/* Style for the form group and fieldset */
+.form-group {
+  margin-bottom: 1em;
+}
+
+.form-group fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.form-group legend {
+  font-size: 1.1em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+}
+
+/* Ensure radio buttons and labels align horizontally as default */
+.form-group > div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Aligns radio buttons and labels */
+.form-group input[type="radio"] {
+  margin-right: 10px;
+}
+
+/* Optional text input styling */
+.optional-input {
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 250px; /* Adjust width as needed */
+  font-size: 0.9em;
+  margin-top: 0.5em; /* Adds space between the label and text input */
+}
+
+/* Hide the optional input by default */
+.input-wrapper {
+  display: none; /* Hidden by default */
+  margin-bottom: 10px; /* Space between label and input */
+}
+
+/* Show the input only if its corresponding radio button is checked */
+#education_associate:checked ~ .input-wrapper,
+#education_bachelor:checked ~ .input-wrapper,
+#education_graduate:checked ~ .input-wrapper,
+#education_other:checked ~ .input-wrapper {
+  display: block; /* Display input when radio button is selected */
+}
+
+#consent-page {
+  position: relative;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  max-width: 80vmin;
+  margin: 20px auto;
+  line-height: 1.6;
+  font-size: 0.8em;
+  text-align: left;
+}
+
+.highlight-blue {
+  color: blue;
+  font-weight: bold;
+}
